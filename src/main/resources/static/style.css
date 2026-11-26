@@ -1,0 +1,62 @@
+/* Estilo geral */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #f5f2e9;
+    color: #26392f;
+    font: 16px Arial, sans-serif;
+}
+.topo { background: #203e34; color: white; }
+.topo-conteudo {
+    max-width: 1100px;
+    margin: auto;
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.marca { color: white; font-weight: bold; font-size: 20px; text-decoration: none; }
+.topo span { color: #d3e4d9; font-size: 14px; }
+main { max-width: 1100px; margin: 36px auto; padding: 0 24px; }
+h1 { font-size: 32px; margin: 0 0 8px; }
+h2 { font-size: 19px; margin: 0 0 18px; }
+p { color: #53645a; margin: 0 0 20px; }
+.titulo { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+/* Pesquisa e formulário */
+.barra { background: #e4eadf; border-left: 4px solid #47725a; padding: 18px; margin: 12px 0 24px; }
+.barra label, .cadastro label { display: block; font-weight: bold; margin-bottom: 8px; }
+.busca, .acoes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+input { background: white; color: #26392f; padding: 11px; border: 1px solid #9eab9f; border-radius: 4px; font: inherit; max-width: 100%; }
+.busca input { width: 300px; }
+button, .botao { display: inline-block; background: #285b43; color: white; padding: 11px 16px; border: 1px solid transparent; border-radius: 4px; cursor: pointer; font: inherit; text-decoration: none; }
+button:hover, .botao:hover { background: #203e34; }
+a { color: #285b43; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #ad751e; outline-offset: 3px; }
+/* Listagem */
+.lista { background: white; border: 1px solid #d7ddd3; padding: 22px; }
+.tabela { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 540px; }
+th, td { text-align: left; padding: 15px 12px; border-bottom: 1px solid #dce3d9; }
+th { background: #e4eadf; font-size: 14px; }
+tbody tr:nth-child(even) { background: #f7f8f3; }
+.editar, .excluir { padding: 7px 10px; border-radius: 4px; font-size: 14px; }
+.editar { border: 1px solid #52785e; text-decoration: none; }
+.excluir { background: transparent; color: #9c3229; border: 1px solid #b66c63; }
+.excluir:hover { background: #f9e9e5; }
+.vazio { text-align: center; color: #53645a; padding: 25px; }
+/* Tela de cadastro e edição */
+.pagina-form { max-width: 680px; }
+.voltar { display: inline-block; margin-bottom: 22px; }
+.cadastro { display: flex; flex-direction: column; gap: 8px; background: white; padding: 24px; border: 1px solid #d7ddd3; }
+.cadastro label { margin-top: 10px; margin-bottom: 0; }
+.cadastro .acoes { margin-top: 15px; }
+small { color: #9c3229; }
+small:empty { display: none; }
+@media (max-width: 600px) {
+    main { margin: 24px auto; padding: 0 16px; }
+    .topo-conteudo { padding: 16px; }
+    .lista, .cadastro { padding: 16px; }
+    .busca input { width: 100%; }
+}

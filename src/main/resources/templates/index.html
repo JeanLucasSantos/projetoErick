@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Controle de Estoque</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header class="topo">
+    <div class="topo-conteudo">
+        <a class="marca" th:href="@{/}">Controle de Estoque</a>
+        <span>projetoerick</span>
+    </div>
+</header>
+<main>
+    <div class="titulo">
+        <div>
+            <h1>Produtos</h1>
+            <p>Consulte e gerencie os itens do estoque.</p>
+        </div>
+        <a class="botao" th:href="@{/novo}">+ Novo produto</a>
+    </div>
+    <div class="barra">
+        <label for="busca">Localizar produto</label>
+        <form method="get" th:action="@{/}" class="busca">
+            <input id="busca" name="busca" th:value="${busca}" placeholder="Pesquisar pelo nome" aria-label="Nome do produto">
+            <button>Buscar</button>
+            <a th:href="@{/}">Limpar</a>
+        </form>
+    </div>
+    <section class="lista">
+    <h2>Produtos cadastrados</h2>
+    <div class="tabela">
+        <table>
+            <thead><tr><th>Nome</th><th>Quantidade</th><th>Preço (R$)</th><th>Ações</th></tr></thead>
+            <tbody>
+                <tr th:each="produto : ${produtos}">
+                    <td th:text="${produto.nome}"></td>
+                    <td th:text="${produto.quantidade}"></td>
+                    <td th:text="${#numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}"></td>
+                    <td>
+                        <div class="acoes">
+                        <a class="editar" th:href="@{/editar/{id}(id=${produto.id})}">Editar</a>
+                        <form method="post" th:action="@{/excluir/{id}(id=${produto.id})}" onsubmit="return confirm('Excluir este produto?')">
+                            <button class="excluir">Excluir</button>
+                        </form>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(produtos)}"><td colspan="4" class="vazio">Nenhum produto encontrado.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    </section>
+</main>
+</body>
+</html>
